@@ -159,14 +159,11 @@ export enum EditorActivation {
 export enum EditorResolution {
 
 	/**
-	 * Displays a picker and allows the user to decide which editor to use.
-	 */
-	PICK,
-
-	/**
 	 * Only exclusive editors are considered.
+	 *
+	 * Note: the value is non-zero so that `override` is truthy when set.
 	 */
-	EXCLUSIVE_ONLY
+	EXCLUSIVE_ONLY = 1
 }
 
 export enum EditorOpenSource {
@@ -345,6 +342,11 @@ export interface IEditorOptions {
 		 * Show editor compact, hiding unnecessary elements.
 		 */
 		compact?: boolean;
+
+		/**
+		 * Keep a compact window compact when it is split, e.g. a chat with a document beside it.
+		 */
+		compactAllowsSplit?: boolean;
 
 		/**
 		 * Show the editor always on top of other windows.
