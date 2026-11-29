@@ -12,25 +12,28 @@ Profillerin uygulama kimlikleri, protokolleri ve veri klasörleri farklıdır. B
 
 ## Derleme
 
-Gerekli Node.js sürümü kökteki `.nvmrc` dosyasında yazılıdır. Önce bağımlılıkları kurun:
+Gerekli Node.js sürümü kökteki `.nvmrc` dosyasında yazılıdır (1.148.0 için 24.22.1). VS Code 1.148.0 ile birlikte upstream npm yerine **pnpm** kullanıyor; `package-lock.json` dosyaları kaldırıldı ve yerlerine `pnpm-lock.yaml` geldi. `package.json` içindeki `packageManager` alanında yazan pnpm sürümünü kurup bağımlılıkları kurun:
 
 ```powershell
-npm.cmd install
+corepack enable
+pnpm install
 ```
+
+`corepack` kullanılamıyorsa `npm.cmd install -g pnpm@<sürüm>` ile aynı sürümü kurabilirsiniz.
 
 Profil tanımlarını hızlıca doğrulamak için:
 
 ```powershell
-npm.cmd run taxcode:check-profiles
+pnpm run taxcode:check-profiles
 ```
 
 Tek tek veya toplu derleme komutları:
 
 ```powershell
-npm.cmd run taxcode:build:plugins
-npm.cmd run taxcode:build:no-extensions
-npm.cmd run taxcode:build:low-memory
-npm.cmd run taxcode:build:all
+pnpm run taxcode:build:plugins
+pnpm run taxcode:build:no-extensions
+pnpm run taxcode:build:low-memory
+pnpm run taxcode:build:all
 ```
 
 TaxCode profil komutları, Windows paketlerinde kullanılmayan kaynak haritalarını üretmez. Bu seçenek `TAXCODE_BUILD_WITHOUT_SOURCEMAPS=1` olarak yalnızca profil derleme alt sürecine aktarılır; normal VS Code geliştirme derlemelerinin kaynak haritalarını değiştirmez ve düşük disk/RAM ortamında paketlemenin tamamlanabilmesini sağlar. Aynı alt süreçte `TAXCODE_BUILD_WITHOUT_NODE_COMPILE_CACHE=1` kullanılır; böylece extensionsiz profil, başlatılamayan extension-host hazırlık işaretini beklemez. Bu isteğe bağlı performans önbelleğinin atlanması uygulamanın çalışmasını etkilemez.
@@ -38,10 +41,10 @@ TaxCode profil komutları, Windows paketlerinde kullanılmayan kaynak haritalar�
 Kullanıcı kurulum dosyası da üretmek için karşılık gelen `setup` komutlarını kullanın:
 
 ```powershell
-npm.cmd run taxcode:setup:plugins
-npm.cmd run taxcode:setup:no-extensions
-npm.cmd run taxcode:setup:low-memory
-npm.cmd run taxcode:setup:all
+pnpm run taxcode:setup:plugins
+pnpm run taxcode:setup:no-extensions
+pnpm run taxcode:setup:low-memory
+pnpm run taxcode:setup:all
 ```
 
 ## GitHub Üzerinden Otomatik Güncelleme
