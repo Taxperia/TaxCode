@@ -6888,16 +6888,16 @@
     "vscode-languageserver-types": "^3.17.5",
     "yaml": "^2.8.0",
     "yargs": "^17.7.2",
-    "zod": "3.25.76"
+    "zod": "4.6.6"
   },
   "dependencies": {
-    "@anthropic-ai/sdk": "^0.82.0",
+    "@anthropic-ai/sdk": "^0.91.1",
     "@github/blackbird-external-ingest-utils": "^0.3.0",
     "@github/copilot": "^1.0.73",
     "@google/genai": "1.30.0",
     "@humanwhocodes/gitignore-to-minimatch": "1.0.2",
     "@microsoft/tiktokenizer": "^1.0.10",
-    "@modelcontextprotocol/sdk": "^1.30.0",
+    "@modelcontextprotocol/sdk": "^1.32.0",
     "@opentelemetry/api": "^1.9.0",
     "@opentelemetry/api-logs": "^0.212.0",
     "@opentelemetry/core": "^2.8.0",
@@ -6932,7 +6932,7 @@
     "jsonc-parser": "^3.3.1",
     "lru-cache": "^11.1.0",
     "markdown-it": "^14.2.0",
-    "minimatch": "^10.2.1",
+    "minimatch": "^11.0.1",
     "undici": "^7.24.1",
     "vscode-tas-client": "^0.3.3",
     "web-tree-sitter": "^0.23.0"
