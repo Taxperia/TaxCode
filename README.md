@@ -26,7 +26,7 @@ Lite profilinde varsayılan V8 heap sınırı 512 MB’tır. Komut Paleti’ndek
 
 ## Kaynaktan derleme
 
-Node.js sürümü [`.nvmrc`](.nvmrc) dosyasında, pnpm sürümü [`package.json`](package.json) içindeki `packageManager` alanında belirtilir. Windows x64 üzerinde:
+Node.js sürümü [`.nvmrc`](.nvmrc) dosyasında, pnpm sürümü [`package.json`](package.json) içindeki `packageManager` alanında belirtilir. Windows x64 derlemesi için Visual Studio C++ derleme araçları ile x64/x86 Spectre kitaplıkları gerekir. Ardından aşağıdaki komutları çalıştır.
 
 ```powershell
 corepack pnpm install --frozen-lockfile
