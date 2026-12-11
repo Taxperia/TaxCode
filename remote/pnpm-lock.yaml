@@ -301,8 +301,8 @@ importers:
         specifier: ^1.16.0
         version: 1.17.0
       tar:
-        specifier: ^7.5.20
-        version: 7.5.22
+        specifier: ^8.0.2
+        version: 8.1.7
       tas-client:
         specifier: 0.4.6
         version: 0.4.6
@@ -316,8 +316,8 @@ importers:
         specifier: ^9.3.2
         version: 9.3.2
       ws:
-        specifier: ^8.19.0
-        version: 8.21.0
+        specifier: ^8.23.0
+        version: 8.23.0
       yauzl:
         specifier: ^3.3.1
         version: 3.3.1
@@ -975,6 +975,10 @@ packages:
     resolution: {integrity: sha512-MFO/QzvtAOmJbkhOaCTvbGcFN9L9b+JunIsDwaKljSOdcLMea3NJ1k9Usz/rjdfSXTq4dfzfeS7W4p4YOAAHeA==}
     engines: {node: '>=18'}
 
+  tar@8.1.7:
+    resolution: {integrity: sha512-3UV/00hTZUoslA2syKZQlFlQwxNwy40Qcy3YCKBV3dOCkhbseSsF3GtTRXoFAoJXFtfm7QrBM0nkfj0CQED+AQ==}
+    engines: {node: '>=22'}
+
   tas-client@0.4.6:
     resolution: {integrity: sha512-mmefC5nu8YZ5zGY4IyeXWnvK6YWv2YCz60/7q5banNU+R8JGZT2Q4lOS4g4xJyvnQIbqBFXzMFPsIitI8kVXqA==}
     engines: {node: '>=22'}
@@ -1017,8 +1021,8 @@ packages:
   wrappy@1.0.2:
     resolution: {integrity: sha512-l4Sp/DRseor9wL6EvV2+TuQn63dMkPjZ/sp9XkghTEbV9KlPS1xUsZ3u7/IQO4wxtcFB4bgpQPRcR3QCvezPcQ==}
 
-  ws@8.21.0:
-    resolution: {integrity: sha512-Vsp28b7DRcimFQvrqu2Wek3z1iYxDCWqHYB8Qsnk/S4RfaCQzPGPyBNuVjJV3cd6UiKtUtp6sNM77gWvzcCH+g==}
+  ws@8.23.0:
+    resolution: {integrity: sha512-wCkmX8QMOrKjgO8HW2WyDbTSGeqkocxgDzS9iR79rEAexty6/2qzilx3Ag8Tqf9ykop3irLKle0MtVn5qjVnoQ==}
     engines: {node: '>=10.0.0'}
     peerDependencies:
       bufferutil: ^4.0.1
@@ -1609,6 +1613,8 @@ snapshots:
       minizlib: 3.1.0
       yallist: 5.0.0
 
+  tar@8.1.7: {}
+
   tas-client@0.4.6: {}
 
   tunnel-agent@0.6.0:
@@ -1635,7 +1641,7 @@ snapshots:
 
   wrappy@1.0.2: {}
 
-  ws@8.21.0: {}
+  ws@8.23.0: {}
 
   yallist@5.0.0: {}
 
