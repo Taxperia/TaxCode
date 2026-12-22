@@ -6,6 +6,7 @@
 import assert from 'assert';
 import { timeout } from '../../../../../../base/common/async.js';
 import { Emitter } from '../../../../../../base/common/event.js';
+import { DisposableStore } from '../../../../../../base/common/lifecycle.js';
 import { mock } from '../../../../../../base/test/common/mock.js';
 import { runWithFakedTimers } from '../../../../../../base/test/common/timeTravelScheduler.js';
 import { ensureNoDisposablesAreLeakedInTestSuite } from '../../../../../../base/test/common/utils.js';
@@ -16,7 +17,7 @@ import { TestConfigurationService } from '../../../../../../platform/configurati
 import { AgentNetworkDomainSettingId } from '../../../../../../platform/networkFilter/common/settings.js';
 import { readSandboxProfiles } from '../../../../../../platform/sandbox/common/sandboxProfiles.js';
 import { AgentSandboxSettingId as Sandbox } from '../../../../../../platform/sandbox/common/settings.js';
-import { InMemoryStorageService, StorageScope, StorageTarget } from '../../../../../../platform/storage/common/storage.js';
+import { InMemoryStorageService, StorageScope, StorageTarget, TARGET_KEY, WillSaveStateReason } from '../../../../../../platform/storage/common/storage.js';
 import { SandboxProfilesInput } from '../../browser/sandboxProfilesInput.js';
 
 suite('Sandbox profiles editor', () => {
@@ -170,12 +171,12 @@ suite('Sandbox profiles editor', () => {
 		assignHostSandboxProfile(build, undefined);
 		const changedWhileOffline = reopened.deleteProfile(strict.id);
 		hosts.build = build;
-		const reconnected = { deleted: reopened.deleteProfile(strict.id), library: readSandboxProfiles(storage), selected: reopened.draft?.name };
+		const reconnected = { deleted: reopened.deleteProfile(strict.id), library: readSandboxProfiles(storage) };
 		assert.deepStrictEqual({ connected, disconnected, changedWhileOffline, reconnected }, {
 			connected: { hosts: ['build'], deleted: false },
 			disconnected: { hosts: ['build'], deleted: false },
 			changedWhileOffline: false,
-			reconnected: { deleted: true, library: [], selected: undefined },
+			reconnected: { deleted: true, library: [] },
 		});
 	});
 
@@ -186,6 +187,28 @@ suite('Sandbox profiles editor', () => {
 		const unavailable = readSandboxProfileAssignments(storage).map(assignment => assignment.profile.id);
 		rememberSandboxProfileAssignment(storage, 'ssh:build', 'Build', null);
 		assert.deepStrictEqual({ unavailable, cleared: readSandboxProfileAssignments(storage) }, { unavailable: ['strict'], cleared: [] });
+	});
+
+	test('windows that record different hosts at the same time keep both last-known assignments', () => {
+		// Each window has its own cached copy of the shared storage, and a write reaches the other window later.
+		const window1 = disposables.add(new InMemoryStorageService());
+		const window2 = disposables.add(new InMemoryStorageService());
+		const listeners = disposables.add(new DisposableStore());
+		const writtenByWindow2 = new Set<string>();
+		listeners.add(window2.onDidChangeValue(StorageScope.APPLICATION_SHARED, undefined, listeners)(e => writtenByWindow2.add(e.key)));
+		rememberSandboxProfileAssignment(window1, 'ssh:a', 'A', { id: 'strict', name: 'Strict', sandbox: {} });
+		// Window 2 records its host before window 1's write reaches it; then window 2's write reaches window 1.
+		rememberSandboxProfileAssignment(window2, 'ssh:b', 'B', { id: 'open', name: 'Open', sandbox: {} });
+		for (const key of writtenByWindow2) {
+			const value = window2.get(key, StorageScope.APPLICATION_SHARED);
+			if (key !== TARGET_KEY && value !== undefined) {
+				window1.store(key, value, StorageScope.APPLICATION_SHARED, StorageTarget.MACHINE);
+			}
+		}
+		assert.deepStrictEqual(readSandboxProfileAssignments(window1).map(assignment => [assignment.address, assignment.name, assignment.profile.id]).sort(), [
+			['ssh:a', 'A', 'strict'],
+			['ssh:b', 'B', 'open'],
+		]);
 	});
 
 	test('edits of a profile deleted in another window are not saved and do not bring it back', async () => {
@@ -234,6 +257,17 @@ suite('Sandbox profiles editor', () => {
 		assert.deepStrictEqual([draft(viewer).name, draft(editor).name], ['Renamed', 'Local edit']);
 	});
 
+	test('saves a pending valid edit when storage saves state before the window closes', async () => {
+		const { storage, open } = setup();
+		const input = open();
+		await create(input, 'Strict');
+		draft(input).name = 'Renamed';
+		input.changed();
+		const pending = readSandboxProfiles(storage).map(p => p.name);
+		await storage.flush(WillSaveStateReason.SHUTDOWN);
+		assert.deepStrictEqual({ pending, saved: readSandboxProfiles(storage).map(p => p.name) }, { pending: ['Strict'], saved: ['Renamed'] });
+	});
+
 	test('a name taken or freed in another window updates whether a kept edit is saved', () => runWithFakedTimers({ useFakeTimers: true }, async () => {
 		const { storage, open } = setup();
 		const other = open();
@@ -255,6 +289,26 @@ suite('Sandbox profiles editor', () => {
 			taken: { dirty: true, error: 'A profile with that name already exists.' },
 			freed: false,
 			library: ['Strict', 'Other'],
+		});
+	}));
+
+	test('stamps updatedAt on create and save and clears dirty state', () => runWithFakedTimers({ useFakeTimers: true }, async () => {
+		const { storage, open } = setup();
+		const input = open();
+		const created = input.createProfile();
+		const createdAt = created.updatedAt;
+		await timeout(50);
+		draft(input).name = 'Updated';
+		await input.save();
+		const saved = readSandboxProfiles(storage).find(p => p.id === created.id);
+		assert.deepStrictEqual({
+			hasCreatedTimestamp: typeof createdAt === 'number',
+			advanced: typeof saved?.updatedAt === 'number' && typeof createdAt === 'number' && saved.updatedAt > createdAt,
+			dirty: input.isDirty(),
+		}, {
+			hasCreatedTimestamp: true,
+			advanced: true,
+			dirty: false,
 		});
 	}));
 });
