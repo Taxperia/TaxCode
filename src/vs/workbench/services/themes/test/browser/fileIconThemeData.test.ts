@@ -689,7 +689,7 @@ suite('FileIconThemeData', () => {
 		label.setLabel('Welcome', undefined, { extraClasses: ['file-icon', 'vscode_getting_started_page-name-file-icon'] });
 		const product = mainWindow.getComputedStyle(label.element, '::before');
 		assert.deepStrictEqual({
-			product: product.content !== 'none' && product.backgroundImage.includes('code-icon.svg'),
+			product: product.content !== 'none' && product.backgroundImage.includes('taxcode-icon.png'),
 			mask: product.maskImage,
 			layer: mainWindow.getComputedStyle(label.element.querySelector<HTMLElement>('.monaco-file-icon')!).display,
 		}, { product: true, mask: 'none', layer: 'none' });
