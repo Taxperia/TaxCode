@@ -12,7 +12,7 @@ Profillerin uygulama kimlikleri, protokolleri ve veri klasörleri farklıdır. B
 
 ## Derleme
 
-Gerekli Node.js sürümü kökteki `.nvmrc` dosyasında yazılıdır (1.148.0 için 24.22.1). VS Code 1.148.0 ile birlikte upstream npm yerine **pnpm** kullanıyor; `package-lock.json` dosyaları kaldırıldı ve yerlerine `pnpm-lock.yaml` geldi. `package.json` içindeki `packageManager` alanında yazan pnpm sürümünü kurup bağımlılıkları kurun:
+Gerekli Node.js sürümü kökteki `.nvmrc` dosyasında yazılıdır (1.151.1 için 24.22.3). VS Code 1.148.0 ile birlikte upstream npm yerine **pnpm** kullanıyor; `package-lock.json` dosyaları kaldırıldı ve yerlerine `pnpm-lock.yaml` geldi. `package.json` içindeki `packageManager` alanında yazan pnpm sürümünü kurup bağımlılıkları kurun:
 
 ```powershell
 corepack enable
